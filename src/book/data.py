@@ -19,9 +19,28 @@ CBOE_URL = "https://cdn.cboe.com/api/global/us_indices/daily_prices/{index}_Hist
 VIX_FAMILY = {"^VIX9D": 9, "^VIX": 30, "^VIX3M": 91, "^VIX6M": 182}
 
 
+SESSION_FINAL = "16:30"  # New York time: the VIX trades until 16:15 and Yahoo quotes it 15 minutes late
+
+
+def completed_sessions(df: pd.DataFrame, now: pd.Timestamp | None = None) -> pd.DataFrame:
+    """Drop the bar of a US session that has not closed yet. Yahoo serves it like any other day, and the
+    scheduled runs can start hours late, in the middle of the next session."""
+    if df.empty:
+        return df
+    now = now if now is not None else pd.Timestamp.now(tz="America/New_York")
+    last = now.tz_localize(None).normalize()
+    if now.strftime("%H:%M") < SESSION_FINAL:
+        last -= pd.Timedelta(days=1)
+    return df[df.index <= last]
+
+
+def _read_mirror(path) -> pd.DataFrame:
+    return completed_sessions(pd.read_csv(path, index_col=0, parse_dates=True))
+
+
 def _merge_save(new: pd.DataFrame, path) -> pd.DataFrame:
     if path.exists():
-        old = pd.read_csv(path, index_col=0, parse_dates=True)
+        old = _read_mirror(path)
         new = new.combine_first(old) if not new.empty else old
     new = new.sort_index()
     new.index.name = "Date"
@@ -33,14 +52,14 @@ def load_closes(tickers: list[str], start: str, name: str, offline: bool = False
     """Daily closes, one column per ticker, mirrored to data/<name>.csv."""
     path = DATA_DIR / f"{name}.csv"
     if offline and path.exists():
-        return pd.read_csv(path, index_col=0, parse_dates=True)
+        return _read_mirror(path)
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             raw = yf.download(tickers, start=start, auto_adjust=False, progress=False, threads=True)
         close = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]].rename(columns={"Close": tickers[0]})
         close.index = pd.to_datetime(close.index).tz_localize(None)
-        close = close.dropna(how="all")
+        close = completed_sessions(close.dropna(how="all"))
     except Exception:
         close = pd.DataFrame()
     return _merge_save(close, path)
