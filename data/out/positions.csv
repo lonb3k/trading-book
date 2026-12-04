@@ -34,23 +34,23 @@ P261019,Insurer H,short basket 100% call Oct-27 (AAPL 25 / MSFT 25 / AMZN 25 / T
 P261116,Insurer H,short basket 100% call Nov-27 (AAPL 33 / NVDA 33 / MSFT 33),BASKET,2026-11-16,2027-11-16,live,-2953591.77,1990478.01,-98102.45,-17672117.01,Capital-protected note pitched on 16 Nov 2026: 27.7% participation against 27.6% on the street (minimum 22%); Equal weight weights; risk score 3.16 to 1.69,,0.0,0.0
 P261123,Private bank C,long basket 78.9% put Nov-27 (AAPL 33 / NVDA 33 / TSLA 33),BASKET,2026-11-23,2027-11-23,live,1103148.13,-459072.43,55560.32,-4963756.07,Reverse convertible pitched on 23 Nov 2026: 9% coupon struck at 78.9% against 79.6% on the street; Equal weight weights; risk score 1.49 to 1.02,,0.0,0.0
 P261130,Private bank D,long basket 85.35% put Nov-27 (AAPL 33 / AMZN 33 / TSLA 33),BASKET,2026-11-30,2027-11-30,live,406233.38,77730.77,20620.93,-1981046.03,Reverse convertible pitched on 30 Nov 2026: 7% coupon struck at 85.3% against 85.7% on the street; Equal weight weights; risk score 1.10 to 1.05,,0.0,0.0
-T04,Private bank C,long AAPL 85% put Jan-27,AAPL,2026-01-12,2027-01-12,live,255.32,-1003049.07,95.54,-7696.12,Reverse convertibles,,0.0,0.0
-T06,Pension fund A,short SPX 95% put Mar-27,SPX,2026-03-16,2027-03-16,live,-550996.07,3489346.07,-80027.9,8817246.43,Client rolls its tail hedge to one year,,0.0,0.0
+T04,Private bank C,long AAPL 85% put Jan-27,AAPL,2026-01-12,2027-01-12,live,255.32,-996710.28,95.54,-7696.12,Reverse convertibles,,0.0,0.0
+T06,Pension fund A,short SPX 95% put Mar-27,SPX,2026-03-16,2027-03-16,live,-731535.59,3309904.23,-89353.64,10301642.37,Client rolls its tail hedge to one year,,0.0,0.0
 T07,Hedge fund E,long SPX variance swap Jan-27,SPX,2026-04-13,2027-01-13,live,-722239.14,-722239.14,24459.39,0.0,Client buys dispersion: desk buys index variance (leg 1 of 5),,0.0,0.0
-T08,Hedge fund E,short AAPL variance swap Jan-27,AAPL,2026-04-13,2027-01-13,live,304909.95,304909.95,-4864.5,0.0,Client buys dispersion: desk sells single-name variance (leg 2 of 5),,0.0,0.0
-T09,Hedge fund E,short MSFT variance swap Jan-27,MSFT,2026-04-13,2027-01-13,live,391869.5,391869.5,-5053.71,0.0,Client buys dispersion (leg 3 of 5),,0.0,0.0
-T10,Hedge fund E,short NVDA variance swap Jan-27,NVDA,2026-04-13,2027-01-13,live,-312744.74,-312744.74,-7797.36,0.0,Client buys dispersion (leg 4 of 5),,0.0,0.0
-T11,Hedge fund E,short AMZN variance swap Jan-27,AMZN,2026-04-13,2027-01-13,live,330173.02,330173.02,-5563.47,0.0,Client buys dispersion (leg 5 of 5),,0.0,0.0
-T13,Private bank C,long AMZN 85% put Jan-27,AMZN,2026-07-06,2027-01-06,live,39381.72,-1109780.63,5120.21,-780849.91,Reverse convertibles,,0.0,0.0
-T14,Private bank D,long NVDA 80% put Feb-27,NVDA,2026-08-17,2027-02-17,live,5609758.34,4459996.09,20234.87,-15585170.71,Reverse convertibles,,0.0,0.0
-T15,Macro fund G,short SPX 97% put Dec-26,SPX,2026-09-14,2026-12-14,live,-1246638.85,162555.2,-43892.5,53817801.16,Client buys downside protection into year end,,0.0,0.0
-T16,Private bank C,long TSLA 80% put Apr-27,TSLA,2026-10-12,2027-04-12,live,387709.36,-1008652.2,24212.51,-2379707.62,Reverse convertibles,,0.0,0.0
+T08,Hedge fund E,short AAPL variance swap Jan-27,AAPL,2026-04-13,2027-01-13,live,301721.89,301721.89,-4878.75,0.0,Client buys dispersion: desk sells single-name variance (leg 2 of 5),,0.0,0.0
+T09,Hedge fund E,short MSFT variance swap Jan-27,MSFT,2026-04-13,2027-01-13,live,387537.46,387537.46,-5068.64,0.0,Client buys dispersion (leg 3 of 5),,0.0,0.0
+T10,Hedge fund E,short NVDA variance swap Jan-27,NVDA,2026-04-13,2027-01-13,live,-319641.53,-319641.53,-7820.42,0.0,Client buys dispersion (leg 4 of 5),,0.0,0.0
+T11,Hedge fund E,short AMZN variance swap Jan-27,AMZN,2026-04-13,2027-01-13,live,325778.39,325778.39,-5579.89,0.0,Client buys dispersion (leg 5 of 5),,0.0,0.0
+T13,Private bank C,long AMZN 85% put Jan-27,AMZN,2026-07-06,2027-01-06,live,39381.72,-1103065.5,5120.21,-780849.91,Reverse convertibles,,0.0,0.0
+T14,Private bank D,long NVDA 80% put Feb-27,NVDA,2026-08-17,2027-02-17,live,5609758.34,4467929.33,20234.87,-15585170.71,Reverse convertibles,,0.0,0.0
+T15,Macro fund G,short SPX 97% put Dec-26,SPX,2026-09-14,2026-12-14,live,-1349482.35,60262.43,-45679.46,51620802.88,Client buys downside protection into year end,,0.0,0.0
+T16,Private bank C,long TSLA 80% put Apr-27,TSLA,2026-10-12,2027-04-12,live,387709.36,-1005314.66,24212.51,-2379707.62,Reverse convertibles,,0.0,0.0
 T18,Private bank D,"short worst-of NVDA/TSLA/AMZN Jun-27 (27.90% a year, knock-in 60%)",WORST_OF,2026-06-15,2027-06-15,live,692218.98,692218.98,95446.79,-13097294.74,"Worst-of reverse convertible: quarterly coupon, knock-in 60% on the worst name at maturity; coupon set for a 1.5% fee",15 Sep 2026: coupon 6.97%,-11664.65,38541.07
-T19,Private bank C,"short SPX autocall Sep-28 (9.64% a year, call 100%, knock-in 60%)",SPX,2026-09-28,2028-09-28,live,1666790.45,1666790.45,180241.17,-19693633.78,"Autocall sold to the bank's clients: quarterly calls at 100%, snowball coupon, knock-in 60% at maturity; coupon set for a 2% fee",,0.0,56248.11
+T19,Private bank C,"short SPX autocall Sep-28 (9.64% a year, call 100%, knock-in 60%)",SPX,2026-09-28,2028-09-28,live,2122347.37,2122347.37,170080.12,-21192892.24,"Autocall sold to the bank's clients: quarterly calls at 100%, snowball coupon, knock-in 60% at maturity; coupon set for a 2% fee",,0.0,61913.03
 T20,Retail distributor E,"short worst-of AAPL/MSFT/AMZN Oct-27 (22.82% a year, knock-in 65%)",WORST_OF,2026-10-19,2027-10-19,live,63178.89,63178.89,127013.66,-8746793.21,"Worst-of reverse convertible: quarterly coupon, knock-in 65% on the worst name at maturity; coupon set for a 1.5% fee",,-12969.12,24619.43
-T01,Pension fund A,short SPX 90% put May-26,SPX,2025-11-03,2026-05-01,expired,0.0,1908792.35,0.0,0.0,Client buys a six-month tail hedge on its equity allocation,,0.0,0.0
+T01,Pension fund A,short SPX 90% put May-26,SPX,2025-11-03,2026-05-01,expired,0.0,1910528.14,0.0,0.0,Client buys a six-month tail hedge on its equity allocation,,0.0,0.0
 T02,Hedge fund B,short SPX variance swap Feb-26,SPX,2025-11-17,2026-02-17,expired,0.0,902458.44,0.0,0.0,Client buys three-month S&P 500 variance,,0.0,0.0
-T03,Private bank C,long NVDA 80% put Jun-26,NVDA,2025-12-08,2026-06-08,expired,0.0,-1054626.77,0.0,0.0,Reverse convertibles: the bank's clients sell the put through the note,,0.0,0.0
-T05,Private bank D,long TSLA 75% put Nov-26,TSLA,2026-02-09,2026-11-09,expired,0.0,-1021605.94,0.0,0.0,Reverse convertibles,,0.0,0.0
-T12,Asset manager F,long MSFT 105% call Sep-26,MSFT,2026-06-01,2026-09-01,expired,0.0,-883699.01,0.0,0.0,Call overwriting: client sells three-month upside,,0.0,0.0
+T03,Private bank C,long NVDA 80% put Jun-26,NVDA,2025-12-08,2026-06-08,expired,0.0,-1045860.31,0.0,0.0,Reverse convertibles: the bank's clients sell the put through the note,,0.0,0.0
+T05,Private bank D,long TSLA 75% put Nov-26,TSLA,2026-02-09,2026-11-09,expired,0.0,-1015182.95,0.0,0.0,Reverse convertibles,,0.0,0.0
+T12,Asset manager F,long MSFT 105% call Sep-26,MSFT,2026-06-01,2026-09-01,expired,0.0,-870671.96,0.0,0.0,Call overwriting: client sells three-month upside,,0.0,0.0
 T17,Private bank C,"short SPX autocall Jan-28 (9.40% a year, call 100%, knock-in 60%)",SPX,2026-01-12,2028-01-12,expired,0.0,-1358294.75,0.0,0.0,"Autocall sold to the bank's clients: quarterly calls at 100%, snowball coupon, knock-in 60% at maturity; coupon set for a 2% fee","10 Jul 2026: called at 108.6%, paid 104.70%",0.0,0.0
