@@ -172,7 +172,7 @@ def build_sheet(res: BookResult) -> dict:
     headline = (f"{last:%A %d %B %Y}. The simulated book made {_k(today['pnl'])} today and {_m(today['total_pnl'])} since "
                 f"{d.index[0]:%B %Y} on {len(res.positions)} fictitious client trades ({int(today['live_trades'])} live). "
                 f"Net vega {_k(today['net_vega'])} per vol point; Corr01 {_k(corr['corr01'])} per correlation point "
-                f"({abs(corr['usage']) * 100:.0f}% of its limit), so the first axe is to {corr['direction']}.")
+                f"({abs(corr['usage']) * 100:.0f}% of its limit).")
     if score0 is not None and len(accepted):
         headline += (f" The weekly pitches put {len(accepted)} basket notes on the book: its risk score averages "
                      f"{score.mean():.2f} against {score0.mean():.2f} without them.")
@@ -242,12 +242,14 @@ def build_sheet(res: BookResult) -> dict:
         s = m.spot[r.underlying]
         ret = s.loc[r.date] / s.shift(1).loc[r.date] - 1
         jumps.append(f"{r.trade} on {r.date:%d %b} ({r.underlying} {ret * 100:+.1f}%, {_k(r.unexplained)})")
+    top = rows[0]
+    headline += f" First axe: {top['direction']}{'' if top['underlying'] == 'Correlation' else ' on ' + top['underlying']}."
     sections = [
         {"title": "Today's P&L, explained (k$)",
          "paragraphs": [
              "Greeks are taken at yesterday's close and applied to today's moves; the unexplained line is what they miss. "
              "Delta and its hedge cancel because the desk re-hedges every underlying at the close.",
-             f"The largest unexplained days are earnings jumps, where a second-order expansion misses the convexity: {'; '.join(jumps)}."],
+             f"The largest unexplained days are large price jumps, where a second-order expansion misses the convexity: {'; '.join(jumps)}."],
          "table": {"columns": ["Line", "Today", "Month to date", "Since inception"], "rows": explain_rows}},
         notes_section(res),
         recycling_section(res, score, score0, accepted, pitched, log),
