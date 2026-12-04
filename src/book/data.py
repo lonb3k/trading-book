@@ -79,7 +79,20 @@ def load_cboe(index: str, offline: bool = False) -> pd.Series:
         return pd.Series(dtype=float, name=index)
     df = pd.read_csv(path)
     df["DATE"] = pd.to_datetime(df["DATE"])
-    return df.set_index("DATE")["CLOSE"].rename(index)
+    close = df.set_index("DATE")["CLOSE"].rename(index)
+    return close if offline else _add_latest_close(close, index)
+
+
+def _add_latest_close(close: pd.Series, index: str) -> pd.Series:
+    """CBOE publishes its file a day late: add the sessions closed since then from Yahoo."""
+    try:
+        raw = yf.download(f"^{index}", start=close.index[-1], auto_adjust=False, progress=False)
+        new = raw["Close"].squeeze("columns").dropna()
+        new.index = pd.to_datetime(new.index).tz_localize(None)
+        new = completed_sessions(new[new.index > close.index[-1]])
+    except Exception:
+        return close
+    return close if new.empty else pd.concat([close, new]).rename(close.name)
 
 
 def top50_weights() -> pd.Series:
