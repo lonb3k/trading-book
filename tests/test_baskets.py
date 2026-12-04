@@ -86,3 +86,11 @@ def test_a_book_long_single_name_vol_wins_a_protected_note_and_its_risk_falls():
     assert log["result"] == "accepted" and log["note"] == "capital-protected note"
     assert log["score_after"] < log["score_before"]
     assert np.allclose(res.daily[LINES].sum(axis=1), res.daily["pnl"], atol=1e-4)
+
+
+def test_pitch_log_with_mixed_date_formats(tmp_path):
+    from book.build import read_pitch_log
+    path = tmp_path / "pitches.csv"
+    path.write_text("date,result\n2026-10-26 00:00:00,accepted\n2026-11-02,no pitch\n")
+    assert read_pitch_log(path)["date"].max() == pd.Timestamp("2026-11-02")
+    assert read_pitch_log(tmp_path / "missing.csv").empty

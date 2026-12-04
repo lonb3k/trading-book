@@ -43,23 +43,33 @@ def load_market(offline: bool = False, start: str | None = None) -> Marks:
                        live_index=live_index_marks(), div_yield=DIV_YIELD, start=first)
 
 
+def read_pitch_log(path=PITCH_LOG) -> pd.DataFrame:
+    """The log mixes "2026-01-05 00:00:00" and "2026-11-02": parse_dates would silently leave the column as text."""
+    if not path.exists():
+        return pd.DataFrame()
+    log = pd.read_csv(path)
+    log["date"] = pd.to_datetime(log["date"], format="mixed")
+    return log
+
+
 def run(offline: bool = False, save: bool = True) -> BookResult:
     """The evening run. Pitches only on the weeks not in the pitch log yet; accepted trades are appended to
     the generated blotter and the log, so a booked trade is never recomputed. Also runs the book without the
     pitched trades, the counterfactual the sheet compares against."""
     m = load_market(offline)
-    log = pd.read_csv(PITCH_LOG, parse_dates=["date"]) if PITCH_LOG.exists() else pd.DataFrame()
+    log = read_pitch_log()
     last = log["date"].max() if not log.empty else None
     pitcher = Pitcher(m.dates, NAMES, after=last)
     res = run_book(m, load_trades(), pitcher=pitcher)
     if save and res.pitches:
         new_log = pd.DataFrame(res.pitches)
+        new_log["date"] = pd.to_datetime(new_log["date"])   # keep one date type, so the file has one format
         pd.concat([log, new_log], ignore_index=True).to_csv(PITCH_LOG, index=False)
         if pitcher.booked:
             rows = pd.DataFrame([to_row(t, 12) for t in pitcher.booked])
             old = pd.read_csv(GENERATED) if GENERATED.exists() else pd.DataFrame()
             pd.concat([old, rows], ignore_index=True).to_csv(GENERATED, index=False)
-    res.pitch_log = pd.read_csv(PITCH_LOG, parse_dates=["date"]) if PITCH_LOG.exists() else pd.DataFrame(res.pitches)
+    res.pitch_log = read_pitch_log() if PITCH_LOG.exists() else pd.DataFrame(res.pitches)
     res.baseline = run_book(m, load_trades(include_generated=False))
     if load_market.stale:
         res.warnings.append(f"no recent prices for {', '.join(load_market.stale)}: dropped from the single-name vol rebuild")
